@@ -213,13 +213,15 @@ test.describe("home page", () => {
     await expect(terminal).toContainText(`role: "${profile.title}"`);
   });
 
-  test("prints every skill group but not the terminal", async ({ page }) => {
+  test("prints only the featured skill groups, and not the terminal", async ({
+    page,
+  }) => {
     await page.goto(resumeHome);
     await page.emulateMedia({ media: "print" });
     for (const group of profile.skills) {
-      await expect(
-        page.getByRole("list", { name: `${group.category} skills` }),
-      ).toBeVisible();
+      const list = page.getByRole("list", { name: `${group.category} skills` });
+      if (group.featured) await expect(list).toBeVisible();
+      else await expect(list).toBeHidden();
     }
     await expect(page.getByRole("figure")).toBeHidden();
     await expect(page.getByRole("button", { name: /skills/ })).toBeHidden();
