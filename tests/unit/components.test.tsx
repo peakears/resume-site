@@ -199,6 +199,29 @@ describe("Contact", () => {
   });
 });
 
+describe("Availability", () => {
+  it("shows availability in the hero and contact section when set", () => {
+    render(<Hero {...fixture} />);
+    expect(
+      screen.getByText(/London, Ontario, Canada · Open to remote/),
+    ).toBeInTheDocument();
+    render(<Contact {...fixture} />);
+    expect(screen.getByText(/open to new opportunities/)).toBeInTheDocument();
+  });
+
+  it("leaves availability out when not set", () => {
+    render(<Hero {...fixture} availability={undefined} />);
+    render(<Contact {...fixture} availability={undefined} />);
+    expect(screen.queryByText(/Open to remote/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/open to new opportunities/),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("The best way to reach me is by email."),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("Hero layout", () => {
   it("renders the aside next to the intro", () => {
     render(<Hero {...fixture} aside={<p>Side content</p>} />);
