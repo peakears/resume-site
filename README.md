@@ -20,35 +20,50 @@ npm run dev                       # http://localhost:3000
 
 ## Scripts
 
-| Script                  | What it does                                              |
-| ----------------------- | --------------------------------------------------------- |
-| `npm run dev`           | Start the dev server with hot reload                      |
-| `npm run build`         | Build the static site into `dist/resume/`                 |
-| `npm run preview`       | Serve `dist/` on port 4173 (open `/resume/`)              |
-| `npm test`              | Run unit tests (Vitest + React Testing Library)           |
-| `npm run test:watch`    | Run unit tests in watch mode                              |
-| `npm run test:coverage` | Unit tests with a coverage report                         |
-| `npm run test:e2e`      | Build, serve and run Playwright tests (desktop + mobile)  |
-| `npm run typecheck`     | TypeScript in strict mode                                 |
-| `npm run lint`          | ESLint (Next.js core-web-vitals + TypeScript rules)       |
-| `npm run format`        | Format with Prettier (with Tailwind class sorting)        |
-| `npm run resume:pdf`    | Build the site and regenerate `public/resume.pdf` from it |
-| `npm run resume:check`  | Fail if the PDF isn't one page or is out of date          |
-| `npm run commitlint`    | Check this branch's commit messages against `develop`     |
-| `npm run check`         | Everything above, the same gate CI will run               |
+| Script                  | What it does                                                |
+| ----------------------- | ----------------------------------------------------------- |
+| `npm run dev`           | Start the dev server with hot reload                        |
+| `npm run build`         | Build the static site into `dist/resume/`                   |
+| `npm run preview`       | Serve `dist/` on port 4173 (open `/resume/`)                |
+| `npm test`              | Run unit tests (Vitest + React Testing Library)             |
+| `npm run test:watch`    | Run unit tests in watch mode                                |
+| `npm run test:coverage` | Unit tests with a coverage report                           |
+| `npm run test:e2e`      | Build, serve and run Playwright tests on the resume and hub |
+| `npm run typecheck`     | TypeScript in strict mode                                   |
+| `npm run lint`          | ESLint (Next.js core-web-vitals + TypeScript rules)         |
+| `npm run format`        | Format with Prettier (with Tailwind class sorting)          |
+| `npm run format:check`  | Fail if any file isn't formatted                            |
+| `npm run resume:pdf`    | Build the site and regenerate `public/resume.pdf` from it   |
+| `npm run resume:check`  | Fail if the PDF isn't one page or is out of date            |
+| `npm run hub:build`     | Build the hub page into `hub/dist/`                         |
+| `npm run hub:preview`   | Build the hub and serve it on port 4175                     |
+| `npm run commitlint`    | Check this branch's commit messages against `develop`       |
+| `npm run check`         | Typecheck, lint, format check, unit and E2E tests           |
+
+`npm run check` is the gate to run before opening a PR. CI runs the same steps, plus commitlint and `resume:check`.
 
 ## Project structure
 
 ```
 src/
-  app/          Next.js App Router: layout, page, global styles
-  components/   Presentational components, one per section
+  app/          Next.js App Router: layout, page, styles, icons, Open Graph
+                image and the /resume.json route
+  components/   Presentational components, one per section, plus the
+                terminal and golf game
   data/         profile.ts: all resume content, fully typed
-  lib/          Small pure helpers (dates, base path, hub page)
+  lib/          Pure helpers: dates, base path, terminal, golf physics,
+                JSON-LD, JSON Resume and the hub page
+public/         Files served as-is: resume.pdf, headshot, _headers
+scripts/        Build steps: nest the export, render and check the PDF,
+                build the hub
+hub/            The hub Worker's config and static files (output in hub/dist/)
 tests/
   unit/         Vitest + Testing Library component and helper tests
-  e2e/          Playwright tests against the real static build
-docs/decisions/ Short records of why things are the way they are
+  e2e/          Playwright tests against the real static builds
+docs/
+  decisions/    Short records of why things are the way they are
+  runbooks/     Step-by-step checklists for one-off operations
+.claude/        Claude Code hooks (formatting, PDF reminder)
 ```
 
 ### Content is data
@@ -57,13 +72,17 @@ Everything on the page comes from [`src/data/profile.ts`](src/data/profile.ts). 
 
 ### Interactive terminal and mini golf
 
-The terminal in the hero takes commands (`help`, `about`, `experience`, `skills`, `contact`, `resume`, `clear`), all printed from `profile.ts`. `golf` opens a three-hole putting game drawn on a canvas, playable with a mouse, touch or keyboard. The physics and the commands are pure modules ([`src/lib/golf.ts`](src/lib/golf.ts), [`src/lib/terminal.ts`](src/lib/terminal.ts)) with their own unit tests, and the game's code only downloads when someone types `golf`.
+The terminal in the hero takes commands (`help`, `about`, `experience`, `git log`, `skills`, `contact`, `resume`, `hub`, `clear`), all printed from `profile.ts`, and Tab completes them. `golf` opens a three-hole putting game drawn on a canvas, playable with a mouse, touch or keyboard. The physics and the commands are pure modules ([`src/lib/golf.ts`](src/lib/golf.ts), [`src/lib/terminal.ts`](src/lib/terminal.ts)) with their own unit tests, and the game's code only downloads when someone types `golf`.
 
 ### PDF resume
 
 `public/resume.pdf` is generated from the site itself by [`scripts/generate-resume-pdf.mts`](scripts/generate-resume-pdf.mts). It loads the built page in headless Chromium with print styles, which turn the page into a compact one-page resume. Run `npm run resume:pdf` after changing `profile.ts` and commit the new PDF. It fails if the PDF runs past one page. When Claude Code edits a file that feeds the PDF (`src/data/`, `src/components/`, `page.tsx`, `layout.tsx`, `globals.css`), a project hook ([`.claude/hooks/resume-pdf-reminder.mjs`](.claude/hooks/resume-pdf-reminder.mjs)) reminds it to do this, once per session.
 
 The PDF is committed because Cloudflare's build has no browser to render it. CI guards it instead: the **Resume PDF** job runs `npm run resume:check`, which renders a fresh PDF and fails if it isn't one page or if its text differs from the committed `public/resume.pdf`. Text is compared instead of bytes, because PDF bytes include timestamps. The fresh PDF is uploaded as the `resume-pdf` workflow artifact so you can review it.
+
+### JSON Resume
+
+The resume is also published as [JSON Resume](https://jsonresume.org/) at [`/resume/resume.json`](https://patrickkearney.dev/resume/resume.json), so other tools and themes can read it. It's mapped from `profile.ts` by [`src/lib/jsonResume.ts`](src/lib/jsonResume.ts) and written out at build time by a static route ([`src/app/resume.json/route.ts`](src/app/resume.json/route.ts)). The terminal's `resume` command links to it alongside the PDF.
 
 ### Formatting
 
@@ -72,7 +91,7 @@ Prettier formats everything, with the Tailwind plugin sorting classes; CI fails 
 ## Testing strategy
 
 - **Unit (Vitest + React Testing Library):** pure helpers and each section component, rendered with a fixture profile. Queries use roles and accessible names, the way a user or screen reader finds things.
-- **Integration/E2E (Playwright):** runs against the production static build served from `dist/` under its `/resume/` base path, on desktop Chrome and a mobile viewport. It covers page content, in-page navigation, theme persistence, OS colour-scheme detection, no horizontal scroll, no console errors, and **axe accessibility scans in light and dark mode**.
+- **Integration/E2E (Playwright):** runs against the production static build served from `dist/` under its `/resume/` base path, on desktop Chrome and a mobile viewport. It covers page content, in-page navigation, the terminal and mini golf, theme persistence, OS colour-scheme detection, no horizontal scroll, no console errors, the PDF, `resume.json`, link-preview metadata, and **axe accessibility scans in light and dark mode**. The hub page gets the same treatment from its own build.
 
 ## Branching
 
@@ -98,9 +117,11 @@ Type-checking and tests stay in `npm run check` and CI, which still run everythi
 [GitHub Actions](.github/workflows/ci.yml) runs on every pull request and push to `main` and `develop`, as parallel jobs:
 
 - **Commit messages** (pull requests only): commitlint checks each commit is a valid Conventional Commit.
-
 - **Lint, types & unit tests:** type-check, ESLint, Prettier check, and Vitest with coverage.
-- **E2E tests:** builds the static site and runs Playwright on desktop and mobile. If it fails, the HTML report and traces are uploaded as an artifact.
+- **E2E tests:** builds the resume and hub and runs Playwright on desktop and mobile. If it fails, the HTML report and traces are uploaded as an artifact.
+- **Resume PDF:** `npm run resume:check` (see [PDF resume](#pdf-resume)).
+
+Branch protection requires the lint/types/unit and E2E jobs to pass before a PR into `develop` or `main` can merge.
 
 ## Releases
 
@@ -119,18 +140,17 @@ Nothing is committed back to `main`: the tags and releases are the changelog, an
 
 ## Dependencies
 
-[Dependabot](.github/dependabot.yml) checks npm packages and GitHub Actions every Monday and opens PRs against `develop`. Minor and patch bumps are grouped into one PR each for runtime packages, dev tooling and Actions; major versions get their own PR. Commit prefixes are chosen for the release rules: runtime packages use `fix(deps):` (a patch release, since they change the deployed site), dev tooling uses `build(deps-dev):` and Actions use `ci(deps):`, which don't release on their own. Security updates are opened against the default branch by GitHub, separately from this schedule.
+[Dependabot](.github/dependabot.yml) checks npm packages and GitHub Actions every Monday and opens PRs against `develop`. Minor and patch bumps are grouped into one PR each for runtime packages, dev tooling and Actions; major versions get their own PR. Commit prefixes are chosen for the release rules: runtime packages use `fix(deps):` (a patch release, since they change the deployed site), dev tooling uses `build(deps-dev):` and Actions use `ci(deps):`, which don't release on their own. Dependabot capitalises its subjects (`fix(deps): Bump …`), so [`commitlint.config.mjs`](commitlint.config.mjs) skips commits in exactly that form; every other commit is linted in full. Security updates are opened against the default branch by GitHub, separately from this schedule.
 
 ## Deployment
 
-Hosted on **Cloudflare Workers** (static assets) at **`patrickkearney.dev/resume`**. The resume is one section of the domain: each section is its own Worker that claims its path with a route, and the hub Worker takes everything else. See [ADR 0003](docs/decisions/0003-sections-on-paths.md) for why paths rather than subdomains, and the [cutover checklist](docs/runbooks/resume-path-cutover.md) for the move from `home.patrickkearney.dev`.
+Hosted on **Cloudflare Workers** (static assets) at **`patrickkearney.dev/resume`**. The resume is one section of the domain: each section is its own Worker that claims its path with a route, and the hub Worker takes everything else. See [ADR 0003](docs/decisions/0003-sections-on-paths.md) for why paths rather than subdomains. The resume used to live at `home.patrickkearney.dev`; the [cutover checklist](docs/runbooks/resume-path-cutover.md) records how it moved.
 
 ```
 patrickkearney.dev
 ├── /resume, /resume/*  →  resume-site Worker (this repo, dist/)
-├── /photos, /photos/*  →  photos Worker (later)
+├── /photos, /photos/*  →  photos Worker (planned, #31)
 └── /*                  →  hub Worker (this repo, hub/dist/)
-
 ```
 
 Cloudflare builds straight from GitHub:
@@ -164,7 +184,7 @@ To check a deploy locally: `npm run build && npx wrangler deploy --dry-run`, or 
 
 ## Hub page (patrickkearney.dev)
 
-The apex domain serves a small hub page that links to the resume, GitHub, LinkedIn and email. It's also the fallback for every path no section claims, so it serves the domain-wide `robots.txt`, `sitemap.xml` and `favicon.ico`. It's plain HTML and CSS with no framework, generated from the same `profile.ts` by [`src/lib/hub.ts`](src/lib/hub.ts), so the two sites never disagree.
+The apex domain serves a small hub page that links to the resume, GitHub, LinkedIn and email. It's also the fallback for every path no section claims, so it serves the domain-wide `robots.txt`, `sitemap.xml`, `favicon.ico` and a 404 page that links home. It's plain HTML and CSS with no framework, generated from the same `profile.ts` by [`src/lib/hub.ts`](src/lib/hub.ts), so the two sites never disagree.
 
 ```bash
 npm run hub:build     # writes hub/dist/
@@ -185,16 +205,4 @@ Playwright tests it alongside the resume site (`hub-desktop` and `hub-mobile` pr
 
 ## Roadmap
 
-- [x] Fill in real resume content
-- [x] GitHub Actions CI on every PR
-- [x] Branch protection on `main` and `develop`
-- [x] Custom domain: home.patrickkearney.dev
-- [x] Hub page at patrickkearney.dev linking to the resume and profiles
-- [ ] Move the resume to patrickkearney.dev/resume ([cutover checklist](docs/runbooks/resume-path-cutover.md))
-- [ ] Photos section at patrickkearney.dev/photos
-- [x] Deploy on Cloudflare with analytics
-- [x] JSON-LD structured data for search engines
-- [x] Semver releases with generated changelogs
-- [x] Interactive hero terminal with a mini-golf game (`golf`)
-- [ ] Golf-themed 404 page
-- [ ] More projects
+Planned work and ideas are tracked as [GitHub issues](https://github.com/peakears/resume-site/issues). What has shipped is in the [releases](https://github.com/peakears/resume-site/releases).
