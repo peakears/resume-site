@@ -47,7 +47,12 @@ export interface Profile {
   name: string;
   title: string;
   location: string;
-  availability: string;
+  /**
+   * What roles you're open to, e.g. "Open to remote and hybrid roles". Shown
+   * next to the location (also on the PDF), and the Contact section then says
+   * you're open to new opportunities. Leave it out when you aren't looking.
+   */
+  availability?: string;
   summary: string;
   /** One-sentence headline shown at the top of the About section */
   aboutHeadline: string;
@@ -78,7 +83,8 @@ export const profile: Profile = {
   name: "Patrick Kearney",
   title: "Software Engineer",
   location: "London, Ontario, Canada",
-  availability: "Open to remote and hybrid roles",
+  // Not looking right now. Uncomment to show it again (then run resume:pdf).
+  // availability: "Open to remote and hybrid roles",
   summary:
     "Backend-focused software engineer building transactional services, third-party integrations and workflow-driven APIs on AWS. I design for reliability and security, and ship well-tested code in Java and TypeScript.",
   aboutHeadline:
