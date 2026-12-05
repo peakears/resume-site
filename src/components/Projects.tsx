@@ -5,7 +5,7 @@ import { TagList } from "./TagList";
 export function Projects({ projects }: { projects: Project[] }) {
   return (
     <Section id="projects" title="Projects">
-      <div className="grid gap-6 sm:grid-cols-2 print:block">
+      <div className="grid gap-6 sm:grid-cols-2 print:gap-x-6 print:gap-y-0">
         {projects.map((project) => (
           <article
             key={project.name}

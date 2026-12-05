@@ -304,9 +304,33 @@ export const profile: Profile = {
   hubUrl: "https://patrickkearney.dev",
   projects: [
     {
-      name: "This Website",
+      name: "Hat Trick",
       description:
-        "A statically exported Next.js resume site with an interactive terminal and a mini-golf game built on canvas with hand-written physics. Typed content, JSON-LD for search, and unit, end-to-end and accessibility tests in CI.",
+        "An open-source Android scores app for the NHL, NBA and NFL that runs entirely on-device against public league APIs, with no backend. Each league is an adapter behind one shared contract.",
+      tech: [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Kotlin",
+        "Zod",
+        "Vitest",
+        "GitHub Actions",
+      ],
+      links: [
+        {
+          label: "Source",
+          href: "https://github.com/peakears/hat-trick",
+        },
+        {
+          label: "Download",
+          href: "https://github.com/peakears/hat-trick/releases/latest",
+        },
+      ],
+    },
+    {
+      name: "Personal Resume Website",
+      description:
+        "The statically exported Next.js site this resume is built from. One typed data file renders the web page, a one-page PDF and JSON Resume, with unit, E2E and accessibility tests in CI.",
       tech: [
         "Next.js",
         "TypeScript",
