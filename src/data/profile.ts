@@ -23,7 +23,7 @@ export interface Role {
 export interface SkillGroup {
   category: string;
   skills: string[];
-  /** Shown before "Show all skills" on the site. Every group is printed. */
+  /** Shown before "Show all skills" on the site, and the only groups printed. */
   featured?: boolean;
 }
 
@@ -306,12 +306,11 @@ export const profile: Profile = {
     {
       name: "Hat Trick",
       description:
-        "An open-source Android scores app for the NHL, NBA and NFL that runs entirely on-device against public league APIs, with no backend. Each league is an adapter behind one shared contract.",
+        "An open-source Android scores app for the NHL, NBA and NFL that runs entirely on-device against public league APIs, with no backend. League adapters share one contract, zod validates every response, and live scores update in the background.",
       tech: [
         "React Native",
         "Expo",
         "TypeScript",
-        "Kotlin",
         "Zod",
         "Vitest",
         "GitHub Actions",
@@ -330,7 +329,7 @@ export const profile: Profile = {
     {
       name: "Personal Resume Website",
       description:
-        "The statically exported Next.js site this resume is built from. One typed data file renders the web page, a one-page PDF and JSON Resume, with unit, E2E and accessibility tests in CI.",
+        "The statically exported Next.js site this resume is built from. One typed data file renders the web page, a one-page PDF and JSON Resume. Includes an interactive terminal and a canvas mini-golf game, with unit, E2E and accessibility tests in CI.",
       tech: [
         "Next.js",
         "TypeScript",
