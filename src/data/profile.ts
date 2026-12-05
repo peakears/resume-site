@@ -109,7 +109,7 @@ export const profile: Profile = {
       start: "2026-10",
       end: null,
       highlights: [
-        "Extend the checkout service to sell multiple products in one order, calculating and storing tax for each product individually, to support a new team being onboarded.",
+        "Extend the checkout service to support multi-product orders with per-item tax calculation.",
         "Use Claude Code as an agentic AI coding tool to ship faster and raise code quality.",
       ],
       tech: [],
@@ -121,11 +121,11 @@ export const profile: Profile = {
       start: "2025-03",
       end: "2026-09",
       highlights: [
-        "Helped plan, design and build a new payments and tax platform on the open-source MedusaJS commerce framework, using its built-in data model to speed up delivery.",
-        "Built and maintained services covering cart creation and the full payment lifecycle (authorize, capture, refund) across multiple payment providers, using synchronous and asynchronous workflows.",
-        "Implemented per-team payment-provider configuration, managing multiple credentials per processor with AWS Secrets Manager.",
-        "Persisted customer, cart, order, product, payment, address and custom data in PostgreSQL.",
-        "Designed a Java 17 Tax API, first used directly by two teams, then centralized behind checkout APIs that let product teams create, update and complete payment sessions.",
+        "Helped plan, design and build a new payments and tax platform on the open-source MedusaJS commerce framework.",
+        "Built and maintained services for carts and the full payment lifecycle (authorize, capture, refund) across multiple payment providers, using synchronous and asynchronous workflows.",
+        "Added configurable payment-provider setup for multiple teams, with secure credential management.",
+        "Modelled and persisted commerce data in PostgreSQL.",
+        "Designed a Java 17 tax API adopted by multiple teams, later offered through shared checkout APIs.",
       ],
       tech: [
         "Java 17",
@@ -144,9 +144,9 @@ export const profile: Profile = {
       end: "2025-03",
       highlights: [
         "Maintained integrations with multiple payment providers for the consumer purchase flow.",
-        "Upgraded payment services from Java 8 to Java 17 and replaced a 20-year-old payment-gateway SDK with direct, API-driven integrations.",
-        "Rewrote a legacy Java 8 application as a TypeScript AWS Lambda and cut traffic over at the API gateway with zero downtime. Added automatic 30-day rotation of its encryption key.",
-        "Built a Google Pay proof of concept on the checkout page and ran an A/B test to measure its value. The data showed it wasn't worth the added complexity, so we chose not to roll it out.",
+        "Upgraded payment services from Java 8 to Java 17 and replaced a legacy payment-gateway SDK with direct API integrations.",
+        "Rewrote a legacy Java application as a TypeScript AWS Lambda, migrated traffic with zero downtime, and automated its encryption key rotation.",
+        "Built a Google Pay proof of concept and ran an A/B test to evaluate it, using the results to guide the rollout decision.",
       ],
       tech: [
         "Java",
