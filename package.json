@@ -53,7 +53,7 @@
     "pdfjs-dist": "^6.5.438",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.2",
     "serve": "^14.2.8",
     "tailwindcss": "^4",
     "typescript": "^6.0.3",
