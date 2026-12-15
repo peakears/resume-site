@@ -1,5 +1,7 @@
 # Cutover: home.patrickkearney.dev → patrickkearney.dev/resume
 
+> **Status: done.** The resume moved to `/resume` in November 2026 and `home.patrickkearney.dev` has been removed. This checklist is kept as a record of the steps and a template for moving future sections.
+
 A one-time checklist for moving the resume to its new path in production. The code side is in the repo (see [ADR 0003](../decisions/0003-sections-on-paths.md)). These are the Cloudflare dashboard steps around the deploy. `home.patrickkearney.dev` is retired without a redirect.
 
 > **Verify before you start.** These points come from how Cloudflare usually behaves and weren't checked against the current docs when this was written. Confirm them in the [Workers routing docs](https://developers.cloudflare.com/workers/configuration/routing/):

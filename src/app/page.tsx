@@ -75,6 +75,7 @@ export default function Home() {
           email={profile.email}
           socials={profile.socials}
           resumePdf={profile.resumePdf}
+          availability={profile.availability}
         />
       </main>
       <footer className="border-border text-muted border-t py-8 text-center text-sm print:hidden">

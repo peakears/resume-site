@@ -61,7 +61,8 @@ export function Hero({
             {summary}
           </p>
           <p className="text-muted mt-4 text-sm print:mt-2">
-            {location} · {availability}
+            {location}
+            {availability && <> · {availability}</>}
             <span className="hidden print:inline">
               {" · "}
               {email}

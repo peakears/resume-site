@@ -1,5 +1,4 @@
 import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -12,7 +11,9 @@ export default defineConfig({
     projects: [
       {
         // The site: components and libraries, tested in a simulated browser.
-        plugins: [tsconfigPaths(), react()],
+        plugins: [react()],
+        // Resolve the "@/*" alias from tsconfig.json natively (no plugin needed).
+        resolve: { tsconfigPaths: true },
         test: {
           name: "site",
           environment: "jsdom",
