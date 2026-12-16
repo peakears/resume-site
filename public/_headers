@@ -1,11 +1,23 @@
 # Cloudflare response headers. https://developers.cloudflare.com/workers/static-assets/headers/
 # Write paths as if the site were at the root: `npm run build` moves this file
 # to dist/ and adds the base path (/resume) to each pattern.
+#
+# Security headers, kept the same as hub/static/_headers (a unit test checks):
+# - Strict-Transport-Security: browsers that have visited use HTTPS only, for a
+#   year, on this domain and every subdomain. Any new subdomain must serve
+#   HTTPS (Cloudflare-proxied, R2 and GitHub Pages with "Enforce HTTPS" all do).
+#   Not preloaded: that's hard to undo.
+# - Permissions-Policy: turns off browser features the site never uses.
+# - Cross-Origin-Opener-Policy: pages opened from here can't reach back into
+#   this window.
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
 
 # The static export writes the link-preview image without a file extension.
 /opengraph-image
