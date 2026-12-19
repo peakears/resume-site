@@ -177,7 +177,8 @@ To check a deploy locally: `npm run build && npx wrangler deploy --dry-run`, or 
 
 - Merging into `main` deploys to production.
 - Only `main` builds on Cloudflare; non-production branch builds are turned off. Pull requests are checked by GitHub Actions CI instead, which builds the same static export and tests it with Playwright.
-- [`public/_headers`](public/_headers) sets security headers and the content type of the extensionless link-preview image.
+- [`public/_headers`](public/_headers) sets security headers and the content type of the extensionless link-preview image. The hub sends the same security headers from [`hub/static/_headers`](hub/static/_headers).
+- **Always Use HTTPS** is on in the Cloudflare dashboard (patrickkearney.dev → SSL/TLS → Edge Certificates), so plain-HTTP requests redirect to HTTPS for the whole domain. It lives outside the repo, but the security headers depend on it: browsers ignore HSTS sent over plain HTTP, so without the redirect a first-time visitor on `http://` is never upgraded. Leave Cloudflare's own HSTS setting on that page off, since `_headers` already sends it. Check with [securityheaders.com](https://securityheaders.com/?q=patrickkearney.dev/resume): A, or A+ once there's a Content-Security-Policy.
 - The Open Graph image is generated at build time from [`src/app/opengraph-image.tsx`](src/app/opengraph-image.tsx). `robots.txt` and `sitemap.xml` are served by the hub, because crawlers only read them at the domain root.
 - The page embeds [JSON-LD](https://json-ld.org/) structured data (a schema.org `ProfilePage` about a `Person`), built from `profile.ts` by [`src/lib/jsonLd.ts`](src/lib/jsonLd.ts). Check it with the [Schema Markup Validator](https://validator.schema.org/).
 - Traffic is measured with Cloudflare Web Analytics, which is cookieless, so there's no consent banner.
