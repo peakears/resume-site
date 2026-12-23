@@ -90,7 +90,7 @@ export const profile: Profile = {
   aboutHeadline:
     "Software engineer building backend platforms and integrations at CARFAX and Mobility Global since 2022.",
   about: [
-    "I work across Java and TypeScript services on AWS, focusing on payment-provider integrations, tax, and modernizing legacy platforms. Recent work includes designing a shared Tax API for internal teams, building a commerce platform on MedusaJS, and migrating long-running Java services to Java 17 and serverless TypeScript.",
+    "I work across Java and TypeScript services on AWS, focusing on payment-provider integrations, tax, and modernizing legacy platforms. Recent work includes designing a Tax API, building a commerce platform on MedusaJS, and migrating long-running Java services to Java 17 and serverless TypeScript.",
     "I prioritize reliability, secure handling of sensitive data, and strong automated test coverage. I use AI-assisted development tools to deliver efficiently without compromising quality.",
   ],
   headshot: { src: "/headshot.jpg", alt: "Patrick Kearney" },
@@ -115,10 +115,16 @@ export const profile: Profile = {
       start: "2026-10",
       end: null,
       highlights: [
-        "Extend the checkout service to support multi-product orders with per-item tax calculation.",
-        "Use Claude Code as an agentic AI coding tool to ship faster and raise code quality.",
+        "Extended a service to support multi-product orders with per-item tax calculation, so multiple teams can sell multiple products.",
+        "Own the on-call rotation for consumer-facing payments, tax services and transactional databases.",
       ],
-      tech: [],
+      tech: [
+        "Java",
+        "TypeScript",
+        "AWS EKS",
+        "AWS Lambda",
+        "Aurora PostgreSQL",
+      ],
     },
     {
       company: "CARFAX",
@@ -127,11 +133,11 @@ export const profile: Profile = {
       start: "2025-03",
       end: "2026-09",
       highlights: [
-        "Helped plan, design and build a new payments and tax platform on the open-source MedusaJS commerce framework.",
+        "Co-designed and helped build a new payments and tax platform on the open-source MedusaJS commerce framework.",
         "Built and maintained services for carts and the full payment lifecycle (authorize, capture, refund) across multiple payment providers, using synchronous and asynchronous workflows.",
         "Added configurable payment-provider setup for multiple teams, with secure credential management.",
         "Modelled and persisted commerce data in PostgreSQL.",
-        "Designed a Java 17 tax API adopted by multiple teams, later offered through shared checkout APIs.",
+        "Designed a Java 17 tax API, first adopted by another team and later used internally by the new platform.",
       ],
       tech: [
         "Java 17",
@@ -150,8 +156,8 @@ export const profile: Profile = {
       end: "2025-03",
       highlights: [
         "Maintained integrations with multiple payment providers for the consumer purchase flow.",
-        "Upgraded payment services from Java 8 to Java 17 and replaced a legacy payment-gateway SDK with direct API integrations.",
-        "Rewrote a legacy Java application as a TypeScript AWS Lambda, migrated traffic with zero downtime, and automated its encryption key rotation.",
+        "Upgraded 10+ payment services from Java 8 to Java 17 and replaced a legacy payment-gateway SDK with direct API integrations.",
+        "Replaced the last active endpoint of a legacy Java monolith with a TypeScript AWS Lambda, migrating traffic with zero downtime and automating its encryption key rotation, so the monolith could be retired and archived.",
         "Built a Google Pay proof of concept and ran an A/B test to evaluate it, using the results to guide the rollout decision.",
       ],
       tech: [
@@ -181,7 +187,6 @@ export const profile: Profile = {
         "OpenAPI / Swagger",
         "Zod",
         "Jackson",
-        "Lombok",
       ],
     },
     {
@@ -194,6 +199,7 @@ export const profile: Profile = {
       skills: [
         "Lambda",
         "API Gateway",
+        "EKS (Kubernetes)",
         "ECS / Fargate",
         "RDS / Aurora",
         "SQS",
@@ -252,36 +258,21 @@ export const profile: Profile = {
       ],
     },
     {
-      category: "Observability",
-      skills: ["New Relic", "Grafana", "PagerDuty", "CloudWatch"],
-    },
-    {
-      category: "Build & Dev Tools",
+      category: "Observability & Collaboration",
       skills: [
-        "Gradle",
-        "Maven",
-        "npm",
-        "Yarn",
-        "Prettier",
-        "IntelliJ IDEA",
-        "VS Code",
-        "Postman",
-        "Bruno",
-        "Linux",
-        "Bash / Zsh",
-      ],
-    },
-    {
-      category: "Collaboration",
-      skills: [
+        "New Relic",
+        "Grafana",
+        "PagerDuty",
+        "CloudWatch",
         "Git",
         "GitHub",
         "GitLab",
-        "Bitbucket",
-        "Jira",
-        "Confluence",
         "Agile",
       ],
+    },
+    {
+      category: "Build & Dev Tools",
+      skills: ["Gradle", "Maven", "Linux", "Bash / Zsh"],
     },
     {
       category: "AI-Assisted Development",
@@ -312,7 +303,7 @@ export const profile: Profile = {
     {
       name: "Hat Trick",
       description:
-        "An open-source Android scores app for the NHL, NBA and NFL that runs entirely on-device against public league APIs, with no backend. League adapters share one contract, zod validates every response, and live scores update in the background.",
+        "An open-source Android scores app for multiple professional sports leagues. It runs entirely on-device against public league APIs, with no backend. League adapters share one contract, zod validates every response, and live scores update in the background.",
       tech: [
         "React Native",
         "Expo",
