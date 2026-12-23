@@ -303,7 +303,7 @@ export const profile: Profile = {
     {
       name: "Hat Trick",
       description:
-        "An open-source Android scores app for the NHL, NBA and NFL that runs entirely on-device against public league APIs, with no backend. League adapters share one contract, zod validates every response, and live scores update in the background.",
+        "An open-source Android scores app for multiple professional sports leagues. It runs entirely on-device against public league APIs, with no backend. League adapters share one contract, zod validates every response, and live scores update in the background.",
       tech: [
         "React Native",
         "Expo",
