@@ -21,6 +21,14 @@ const profile = {
   resumePdf: "/resume.pdf",
   siteUrl: "https://example.dev/resume",
   hubUrl: "https://example.dev",
+  hubProjects: [
+    {
+      name: "Tom & Co",
+      detail: "A game",
+      href: "https://game.example.dev",
+      icon: "/icons/game.png",
+    },
+  ],
   headshot: { src: "/headshot.jpg", alt: "Jane Doe" },
 } as Profile;
 
@@ -77,12 +85,25 @@ describe("renderHubPage", () => {
     );
   });
 
+  it("lists projects in a section that starts closed", () => {
+    expect(html).toContain('<details class="projects">');
+    expect(html).toContain('href="https://game.example.dev"');
+    expect(html).toContain('src="/icons/game.png"');
+    expect(html).toContain("Tom &amp; Co");
+  });
+
+  it("leaves the section out when there are no projects", () => {
+    expect(renderHubPage({ ...profile, hubProjects: [] })).not.toContain(
+      "<details",
+    );
+  });
+
   it("shows the headshot only when there is one", () => {
     expect(html).toContain(
       '<img class="avatar" src="/headshot.jpg" alt="Jane Doe"',
     );
     expect(renderHubPage({ ...profile, headshot: undefined })).not.toContain(
-      "<img",
+      'class="avatar"',
     );
   });
 });
