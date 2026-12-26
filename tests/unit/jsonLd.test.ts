@@ -36,6 +36,7 @@ const fixture: Profile = {
     { category: "Currently Learning", skills: ["Rust"] },
   ],
   projects: [],
+  hubProjects: [],
   education: [
     {
       institution: "Example College",

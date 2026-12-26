@@ -53,6 +53,7 @@ const fixture: Profile = {
     },
   ],
   skills: [{ category: "Languages", skills: ["TypeScript", "Go"] }],
+  hubProjects: [],
   projects: [
     {
       name: "Widget",

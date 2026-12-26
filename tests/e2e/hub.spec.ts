@@ -20,8 +20,32 @@ test.describe("hub page", () => {
     }
     expect(await href(/^Email/)).toBe(`mailto:${profile.email}`);
 
-    // Resume, each social profile and email; nothing else.
+    // Resume, each social profile and email. Projects start hidden.
     await expect(nav.getByRole("link")).toHaveCount(profile.socials.length + 2);
+  });
+
+  test("opens and closes the list of projects", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Links" });
+    const link = (name: string) =>
+      nav.getByRole("link", { name: new RegExp(`^${name}`) });
+    for (const { name } of profile.hubProjects) {
+      await expect(link(name)).toBeHidden();
+    }
+
+    const toggle = page.getByText("Things I've made");
+    await toggle.click();
+    for (const { name, href } of profile.hubProjects) {
+      await expect(link(name)).toBeVisible();
+      await expect(link(name)).toHaveAttribute("href", href);
+      const icon = link(name).locator("img");
+      await expect
+        .poll(() => icon.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+
+    await toggle.click();
+    await expect(link(profile.hubProjects[0].name)).toBeHidden();
   });
 
   test("loads the headshot, stylesheet and favicon", async ({
@@ -79,6 +103,7 @@ test.describe("hub page", () => {
     }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/");
+      await page.getByText("Things I've made").click();
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
     });
