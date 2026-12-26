@@ -34,6 +34,16 @@ export interface Project {
   links: Link[];
 }
 
+/** Something you've made that people can use, listed on the hub page. */
+export interface HubProject {
+  name: string;
+  /** Short line under the name */
+  detail: string;
+  href: string;
+  /** Square image in `hub/static/` */
+  icon: string;
+}
+
 export interface Education {
   institution: string;
   program: string;
@@ -70,6 +80,8 @@ export interface Profile {
   experience: Role[];
   skills: SkillGroup[];
   projects: Project[];
+  /** Shown under "Things I've made" on the hub page, not on the resume */
+  hubProjects: HubProject[];
   education: Education[];
   /** Path to the downloadable PDF resume, served from `public/` */
   resumePdf: string;
@@ -299,6 +311,20 @@ export const profile: Profile = {
   resumePdf: "/resume.pdf",
   siteUrl: "https://patrickkearney.dev/resume",
   hubUrl: "https://patrickkearney.dev",
+  hubProjects: [
+    {
+      name: "Spot On",
+      detail: "A daily trivia game",
+      href: "https://trivia.patrickkearney.dev",
+      icon: "/icons/spot-on.png",
+    },
+    {
+      name: "Hat Trick",
+      detail: "A sports scores app for Android",
+      href: "https://github.com/peakears/hat-trick",
+      icon: "/icons/hat-trick.png",
+    },
+  ],
   projects: [
     {
       name: "Hat Trick",

@@ -1,4 +1,4 @@
-import type { Profile } from "@/data/profile";
+import type { HubProject, Profile } from "@/data/profile";
 
 /**
  * Builds the hub page served at the apex domain (patrickkearney.dev): a
@@ -61,6 +61,33 @@ const linkItem = (link: HubLink) => `
           </a>
         </li>`;
 
+const projectItem = (project: HubProject) => `
+                <li>
+                  <a class="project" href="${escapeHtml(project.href)}">
+                    <img src="${escapeHtml(project.icon)}" alt="" width="40" height="40">
+                    <span>
+                      <span class="label">${escapeHtml(project.name)}</span>
+                      <span class="detail">${escapeHtml(project.detail)}</span>
+                    </span>
+                  </a>
+                </li>`;
+
+/** A row that opens to show projects. `<details>` needs no script. */
+const projectsItem = (projects: HubProject[]) =>
+  projects.length === 0
+    ? ""
+    : `
+        <li>
+          <details class="projects">
+            <summary>
+              <span class="label">Things I've made</span>
+              <span class="detail">Apps and games</span>
+            </summary>
+            <ul>${projects.map(projectItem).join("")}
+            </ul>
+          </details>
+        </li>`;
+
 /** The full HTML for the hub's index page. */
 export function renderHubPage(profile: Profile): string {
   const title = `${profile.name} · ${profile.title}`;
@@ -93,7 +120,7 @@ export function renderHubPage(profile: Profile): string {
       <h1>${escapeHtml(profile.name)}</h1>
       <p class="tagline">${escapeHtml(profile.title)} · ${escapeHtml(profile.location)}</p>
       <nav aria-label="Links">
-        <ul>${hubLinks(profile).map(linkItem).join("")}
+        <ul>${hubLinks(profile).map(linkItem).join("")}${projectsItem(profile.hubProjects)}
         </ul>
       </nav>
     </main>
