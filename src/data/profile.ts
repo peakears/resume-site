@@ -10,6 +10,8 @@ export interface Link {
 
 export interface Role {
   company: string;
+  /** Short context about the company, e.g. a spin-off, shown under its name */
+  companyNote?: string;
   title: string;
   location: string;
   /** ISO year-month, e.g. "2022-01" */
@@ -122,6 +124,8 @@ export const profile: Profile = {
   experience: [
     {
       company: "Mobility Global",
+      companyNote:
+        "CARFAX's parent company, spun off from S&P Global in July 2026",
       title: "Software Engineer",
       location: "London, ON",
       start: "2026-10",
@@ -185,7 +189,7 @@ export const profile: Profile = {
     {
       category: "Languages",
       featured: true,
-      skills: ["Java", "TypeScript", "JavaScript", "SQL", "C++"],
+      skills: ["Java", "TypeScript", "JavaScript", "SQL"],
     },
     {
       category: "Backend & APIs",
@@ -198,11 +202,11 @@ export const profile: Profile = {
         "REST",
         "OpenAPI / Swagger",
         "Zod",
-        "Jackson",
       ],
     },
     {
       category: "Frontend",
+      featured: true,
       skills: ["React", "Next.js", "Tailwind CSS"],
     },
     {
@@ -233,7 +237,6 @@ export const profile: Profile = {
         "Terraform",
         "Serverless Framework",
         "Docker",
-        "Docker Compose",
         "Gloo Gateway",
         "GitLab CI",
         "Jenkins",
@@ -271,6 +274,7 @@ export const profile: Profile = {
     },
     {
       category: "Observability & Collaboration",
+      featured: true,
       skills: [
         "New Relic",
         "Grafana",
@@ -288,6 +292,7 @@ export const profile: Profile = {
     },
     {
       category: "AI-Assisted Development",
+      featured: true,
       skills: ["Claude Code", "GitHub Copilot"],
     },
     {

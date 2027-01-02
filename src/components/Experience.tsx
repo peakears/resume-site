@@ -25,6 +25,9 @@ export function Experience({ roles }: { roles: Role[] }) {
                   </time>{" "}
                   · {role.location}
                 </p>
+                {role.companyNote && (
+                  <p className="text-muted text-sm">{role.companyNote}</p>
+                )}
               </header>
               <ul className="mb-4 list-disc space-y-1.5 pl-5 leading-relaxed print:mb-1 print:space-y-0.5 print:leading-snug">
                 {role.highlights.map((highlight) => (
