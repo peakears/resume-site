@@ -150,6 +150,22 @@ describe("Experience", () => {
     expect(within(tech).getByText("TypeScript")).toBeInTheDocument();
   });
 
+  it("shows a note about the company only when there is one", () => {
+    const [first, ...rest] = fixture.experience;
+    render(
+      <Experience
+        roles={[{ ...first, companyNote: "Spun off from Initech" }, ...rest]}
+      />,
+    );
+    const roles = screen.getAllByRole("article");
+    expect(
+      within(roles[0]).getByText("Spun off from Initech"),
+    ).toBeInTheDocument();
+    expect(
+      within(roles[1]).queryByText("Spun off from Initech"),
+    ).not.toBeInTheDocument();
+  });
+
   it("omits the technology list for a role with none listed", () => {
     render(<Experience roles={[{ ...fixture.experience[0], tech: [] }]} />);
     expect(
